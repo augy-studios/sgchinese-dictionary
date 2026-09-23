@@ -1,4 +1,8 @@
-const CACHE = "sgchn-dict-v5";
+// Bump on every deploy that changes anything this worker serves. The browser
+// compares this file byte for byte, so an unchanged version means no update
+// and no "new version is ready" bar, however much else has moved.
+const VERSION = 6;
+const CACHE = `sgchn-dict-v${VERSION}`;
 
 const ASSETS = [
   "/",
@@ -8,17 +12,20 @@ const ASSETS = [
   "/js/icons.js",
   "/js/ui.js",
   "/js/theme.js",
+  "/js/update.js",
   "/script.js",
   "/SGCD-main.png",
   "/favicon.ico",
   "/manifest.json"
 ];
 
+// No skipWaiting() here and no clients.claim() in activate. A new version
+// installs and then waits until the reader presses Reload in the update bar
+// (js/update.js), so a page never ends up running old JS against new assets.
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(ASSETS))
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -29,7 +36,15 @@ self.addEventListener("activate", (event) => {
       )
     )
   );
-  self.clients.claim();
+});
+
+self.addEventListener("message", (event) => {
+  const type = typeof event.data === "string" ? event.data : event.data?.type;
+
+  // The only place either of these is ever called.
+  if (type === "skip-waiting") {
+    event.waitUntil(self.skipWaiting().then(() => self.clients.claim()));
+  }
 });
 
 self.addEventListener('fetch', event => {
@@ -42,22 +57,9 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // On normal refresh (F5/Ctrl+R), the browser sets cache: 'no-cache'.
-  // Go network-first so the cache is always updated on refresh.
-  // Hard refresh (Ctrl+Shift+R) bypasses the SW entirely at the browser level.
-  if (request.cache === 'no-cache') {
-    event.respondWith(
-      fetch(request).then(response => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const toCache = response.clone();
-          caches.open(CACHE).then(cache => cache.put(request, toCache));
-        }
-        return response;
-      }).catch(() => caches.match(request))
-    );
-    return;
-  }
-
+  // Cache first, for every request including a normal refresh. New versions
+  // arrive whole, through a new worker and the update bar, rather than a
+  // refresh pulling fresh HTML over this version's cached JS and CSS.
   event.respondWith(
     caches.match(request).then(cached => {
       if (cached) return cached;

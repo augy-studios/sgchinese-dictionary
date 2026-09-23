@@ -400,13 +400,11 @@ async function searchOffline(query, sort, offset, limit) {
     return { results: filtered.slice(offset, offset + limit), total: filtered.length, queryType };
 }
 
-// ── PWA Service Worker
+// ── Offline prefetch
+// The service worker is registered in js/update.js.
 
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(err => {
-            console.warn('SW registration failed:', err);
-        });
         if (navigator.onLine) prefetchAllEntries();
     });
 }

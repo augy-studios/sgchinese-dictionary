@@ -29,6 +29,41 @@ body {
   border-radius: 4px;
 }
 
+/* ── Update notice ── */
+/* Drawn by js/update.js above the header when a new version is waiting.
+   Quieter than the header, but tinted enough to read as a notice. */
+.update-notice {
+  background: color-mix(in srgb, var(--brand-ink) 12%, transparent);
+  border-bottom: 1px solid var(--surface-border);
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.update-notice-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.5rem 24px;
+  /* Under the notch on a phone, where the bar is the topmost thing on screen. */
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.update-notice p { flex: 1 1 auto; min-width: 0; }
+
+.update-notice .btn-page {
+  flex: none;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+}
+
+/* Same recipe as every other brand-tracking fill: --brand-fill, --on-brand. */
+.update-notice .btn-primary {
+  background: var(--brand-fill);
+  color: var(--on-brand);
+}
+
 /* ── Header ── */
 .glass-header {
   position: sticky;
@@ -464,6 +499,11 @@ mark {
 @media (max-width: 600px) {
   .header-inner {
     padding: 12px 16px;
+  }
+
+  .update-notice-inner {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .hero {
