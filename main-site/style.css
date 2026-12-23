@@ -535,3 +535,26 @@ mark {
     display: none;
   }
 }
+
+/* ── Liquid glass, per docs/liquid-glass-spec.md ──
+   The header and theme window are glass, drawn by js/glass.js. The rest is
+   content: plain surfaces. */
+.search-row,
+.entry-card {
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Dimming only, so the dialog's glass can still see the page. */
+.liquid-glass .modal-backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 0.2s ease, visibility 0s linear 0s;
+}
+.liquid-glass .modal-backdrop.hidden {
+  opacity: 1;
+  background-color: transparent;
+  transition: background-color 0.18s ease, visibility 0s linear 0.18s;
+}

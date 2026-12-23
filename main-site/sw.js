@@ -1,18 +1,21 @@
 // Bump on every deploy that changes anything this worker serves. The browser
 // compares this file byte for byte, so an unchanged version means no update
 // and no "new version is ready" bar, however much else has moved.
-const VERSION = 6;
+const VERSION = 7;
 const CACHE = `sgchn-dict-v${VERSION}`;
 
 const ASSETS = [
   "/",
   "/index.html",
+  "/css/liquid-glass.css",
   "/css/theme.css",
   "/style.css",
   "/js/icons.js",
   "/js/ui.js",
   "/js/theme.js",
   "/js/update.js",
+  "/js/glass.js",
+  "/js/glass-page.js",
   "/script.js",
   "/SGCD-main.png",
   "/favicon.ico",

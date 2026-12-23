@@ -21,6 +21,7 @@ Available on three platforms:
 
 ```bash
 sgchinese-dictionary/
+├── docs/               # Liquid glass spec
 ├── main-site/          # PWA web app (deployed on Vercel)
 │   ├── api/            # Serverless search endpoint
 │   └── ...
